@@ -1,0 +1,79 @@
+/* Layout compacto. Vem por cima dos estilos do conteúdo guardado no banco, por isso o prefixo #tela. */
+body{font-size:14px;line-height:1.42}
+#barra{position:absolute;top:0;right:0;z-index:20;border:0;height:44px;padding:0 12px;gap:6px;flex-wrap:nowrap;color:#fff}
+#barra span{flex:none;color:#bcd5d8;font-size:12px}
+#barra button{min-height:28px;padding:2px 10px;font-size:13px;border-color:#ffffff66}
+body:not(.pronto) #barra{color:var(--ink)}body:not(.pronto) #barra span{color:var(--mut)}body:not(.pronto) #barra button{border-color:var(--mut)}
+#adm{padding:54px 16px 14px}#adm h2{font-size:17px}#adm .cx{margin:6px 0 10px}
+#adm input,#adm select,#adm button{min-height:36px;padding:5px 10px}
+#tela h2{font-size:17px;margin:0 0 4px}#tela h2[style]{margin-top:18px!important}#tela h3{font-size:14.5px}
+#tela p{margin:0 0 5px;max-width:none}#tela ul{padding-left:17px;margin:2px 0 0}#tela li{margin:1px 0}
+#tela .sm{font-size:12.5px}#tela .tag{font-size:12.5px;padding:0 6px;line-height:1.5}
+#tela .band{padding:12px 16px}#tela .in{max-width:1560px;margin:0}
+#tela button,#tela input,#tela select{min-height:32px;padding:4px 9px}
+#tela .btn{padding:5px 14px}#tela textarea{min-height:32px;padding:5px 8px}
+#tela table{font-size:13px}#tela td,#tela th{padding:3px 8px}
+#tela .two{gap:10px 28px}#tela summary{padding:5px 0}#tela details{padding:0}
+/* cabeçalho em uma linha */
+#tela .top .band{padding:0 16px;min-height:44px;display:flex;align-items:center}
+#tela .top .in{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px;width:100%;padding-right:340px}
+#tela .top h1{font-size:18px}#tela .top p{margin:0!important;font-size:13px}
+/* menu */
+#tela .panel-shell{grid-template-columns:128px minmax(0,1fr)}
+#tela .panel-nav .in{padding:8px 6px;gap:1px}
+#tela .panel-nav [role=tab]{min-height:34px;padding:5px 9px;border-left-width:3px}
+#tela main>section{scroll-margin-top:0}
+/* recado urgente: completo no Resumo, uma linha nas outras abas */
+#tela .urg{padding:0 16px;border:0}#tela .urg summary{padding:7px 0;font-size:14px}#tela .urg ul{columns:2;column-gap:32px;padding-bottom:9px}
+#tela .urg li{break-inside:avoid}
+#tela .r1{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,330px);background:var(--deep);color:#fff}
+#tela .r1 .map{padding:10px 14px}#tela .r1 .urg{padding:6px 16px}#tela .r1 .urg ul{columns:1}#tela .r1 .urg li{margin:6px 0}
+#tela .r1 .mut{color:#bcd5d8}
+#tela .heat{margin:0;gap:2px;grid-template-columns:104px repeat(var(--n),minmax(46px,1fr));min-width:calc(104px + var(--n)*48px)}
+#tela .heat>*{min-height:23px;font-size:12.5px;padding:0}#tela .heat button{min-height:26px}
+#tela .key{margin-top:7px;gap:2px 12px;font-size:12px}#tela .key i{width:11px;height:11px;vertical-align:-1px;margin-right:4px}
+/* alertas em colunas */
+#tela .al{grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:0 26px}
+#tela .al>div{display:block;padding:6px 0}
+#tela .al .h{display:flex;align-items:baseline;gap:8px}#tela .al .h b{flex:1}#tela .al strong{font-size:16px}
+#tela .al p{font-size:13px;margin:1px 0 0}#tela .al .sm{font-size:12px}
+/* dia a dia */
+#tela .dd{padding:2px 2px 6px;gap:4px}#tela .dd button{min-width:50px;padding:3px 8px}
+#tela .dia{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:4px 30px;align-items:start}
+#tela .dia .tt{font-size:18px}#tela .crit{padding:8px 11px;margin:8px 0}#tela .fz{margin-top:8px}#tela .dia>div>.fz:first-child{margin-top:0}
+#tela .fz details{border-bottom:1px solid var(--line)}#tela .fz tr:last-child td{border:0}
+/* curvas */
+#tela .g{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:8px 22px}#tela .g svg{height:112px}#tela svg text{font-size:11.5px}
+#tela .full td,#tela .full th{font-size:12.5px;padding:2px 7px}#tela #grp{margin-bottom:6px!important}
+/* investigar */
+#tela #ivs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:0 28px;align-items:start}
+#tela .iv{display:block;padding:3px 0}#tela .iv summary .mut{font-weight:400;font-size:13px}#tela .iv .cp{padding:0 0 8px 16px}
+/* perguntas */
+#tela .who{margin-top:12px}#tela .q{grid-template-columns:20px minmax(0,1fr) minmax(0,.8fr);gap:2px 9px;padding:4px 0;align-items:start}
+#tela .q input{width:17px;height:17px;min-height:0;padding:0;margin-top:3px}#tela .q textarea{grid-column:3;field-sizing:content}
+#tela .q button{min-height:24px;padding:0 7px;font-size:12.5px}
+/* laudos */
+#tela #lds,#tela #orig{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:0 28px;align-items:start}
+#tela #orig .lin{padding:3px 0;font-size:13px}#tela #orig .lin span{overflow-wrap:anywhere}#tela pre{font-size:13px;margin:4px 0 8px;max-width:none}
+#tela .ph{grid-template-columns:repeat(auto-fill,minmax(min(46%,150px),1fr));gap:8px}#tela .ph img{height:150px;cursor:zoom-in}#tela figcaption{font-size:12px;margin-top:2px}
+#zoom{border:0;padding:0;background:#000;max-width:96vw;max-height:96vh}#zoom img{display:block;max-width:96vw;max-height:96vh}#zoom::backdrop{background:#000c}
+/* anexar */
+#tela #drop{padding:9px 12px}#tela #drop input{margin-top:5px!important}#tela .vals{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:5px 9px;margin:4px 0 8px}#tela .vals label{font-size:12.5px}
+#tela #up .row,#tela #up p[style],#tela #up h3[style]{margin-top:8px!important}#tela .msg{padding:6px 10px;margin:7px 0}#tela .rec{padding:5px 0}
+#tela #qst:empty{min-height:0;margin:0}#tela .heat .l{box-shadow:-14px 0 0 var(--deep),0 0 0 2px var(--deep)}
+@media(min-width:761px){#tela #goup{display:none}#tela .top .in{flex-wrap:nowrap}#tela .top .in{align-items:center}#tela .top p{line-height:1.25}#tela .top h1,#tela #upd{flex:none}}
+@media(max-width:1100px){#tela .r1,#tela .dia{grid-template-columns:minmax(0,1fr)}#tela .r1 .urg{order:-1}#tela .r1 .urg ul{columns:2}#tela .r1 .urg li{margin:1px 0}}
+@media(max-width:760px){#tela .heat>*{font-size:11.5px}
+#barra{color:var(--ink)}#barra span{display:none}#barra button{border-color:var(--mut)}
+#tela .panel-shell{display:block}#tela #menu-toggle{min-height:44px;padding:6px 14px}
+#tela .panel-nav .in{padding:2px 8px 8px}#tela .panel-nav [role=tab]{min-height:42px}#tela main>section{scroll-margin-top:46px}
+#tela .top .band{padding:7px 14px}#tela .top .in{padding-right:0;gap:1px 12px}
+#tela .band{padding:10px 14px}#tela .urg ul,#tela .r1 .urg ul{columns:1}#tela .r1 .map{padding:8px 0 8px 14px}
+#tela .heat{grid-template-columns:86px repeat(var(--n),46px)!important}
+#tela .g{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
+#tela .q{grid-template-columns:20px minmax(0,1fr)}#tela .q textarea{grid-column:2}
+#tela input,#tela select,#tela textarea,#adm input,#adm select{font-size:16px}
+#tela .fz .stack tr{grid-template-columns:minmax(0,1fr) auto;padding:4px 0}#tela .fz .stack td{font-size:12.5px}#tela .fz .stack td:nth-child(2){grid-row:1;grid-column:2}#tela .fz .stack td:nth-child(3)::before{content:'ref. '}#tela .fz .stack td:nth-child(4){grid-column:1}#tela .fz .stack td:nth-child(5){grid-column:2;text-align:right;grid-row:2}
+#tela .stack tr{padding:5px 0}
+}
+@media(pointer:coarse){#tela button,#tela input,#tela select,#tela textarea{min-height:38px}#tela .heat button{min-height:34px}#tela .q input{min-height:0;width:22px;height:22px}#tela .q button{min-height:30px}#tela summary{padding:8px 0}#barra button{min-height:34px}}
