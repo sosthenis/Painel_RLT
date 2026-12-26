@@ -98,3 +98,4 @@ body:not(.pronto) #barra{color:var(--ink)}body:not(.pronto) #barra span{color:va
 #tela #bf{display:flex;gap:7px;padding:0 10px 10px}#tela #bf .btn{flex:none}
 #tela main{padding-bottom:70px}
 @media(max-width:760px){#tela #bot{right:auto;left:12px;bottom:12px}#tela #conversa{inset:auto 0 0 0;width:auto;height:88dvh;border-radius:16px 16px 0 0}}
+#tela .ex{border-top:1px solid var(--line);padding:6px 0;margin:5px 0;font-size:13.5px}#tela .ex b:first-child{color:var(--act)}#tela .ia{flex:none;display:block;text-align:center;padding:9px 10px;border-top:1px solid var(--line);font-weight:700;font-size:14px}

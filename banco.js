@@ -18,7 +18,7 @@ async function abrir(u){const dono=u.uid===DONO;let papel=dono?'dono':null;av('C
 try{if(!dono){const a=await db.doc('acesso/'+u.uid).get();if(a.exists)papel=a.data().papel}
 if(!papel)return av('Esta conta ainda não tem acesso. Peça a liberação ao responsável pelo painel.');
 const c=await db.doc('conteudo/painel').get();if(!c.exists){if(dono)I('adm').hidden=false;if(dono)lista();return av(dono?'O banco está vazio. Importe um pacote em Administrar.':'O painel ainda não tem dados.')}
-const d=JSON.parse(c.data().dados);I('tela').innerHTML=c.data().html;const FB={db,as,pode:papel!=='leitor',off:OFF};iniciar(d,FB);av('');
+const d=JSON.parse(c.data().dados);I('tela').innerHTML=c.data().html;const FB={db,as,pode:papel!=='leitor',dono,off:OFF};iniciar(d,FB);av('');
 // Atalho para o portal do hospital: só o endereço fica no banco, nunca a senha
 db.doc('conteudo/portal').get().then(p=>{const x=p.exists&&p.data();if(!x||!/^https:\/\//.test(x.url))return;const a=I('portal');a.href=x.url;a.textContent=x.nome+' ↗';a.title='Abre o portal do hospital em outra aba';a.hidden=false}).catch(()=>{});
 const h=document.createElement('div');h.className='band';h.innerHTML='<div class="in"><h2>Arquivos originais</h2><p class="mut">Como recebidos do hospital. Trazem o nome completo do paciente.</p><div id="orig"></div></div>';I('laud').append(h);
