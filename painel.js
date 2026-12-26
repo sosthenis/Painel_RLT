@@ -80,6 +80,7 @@ ref2();qs();go(location.hash.slice(1));$('heat').parentNode.scrollLeft=9999;
 db=FB.db;as=FB.pode?FB.as:null;if(!FB.pode)$('sv').disabled=true;
 $('rst').textContent=FB.pode?'Ligado ao banco de dados. Todos com acesso veem os mesmos dados.':'Seu acesso é só de leitura.';
 const er=()=>{$('rst').textContent='Não foi possível carregar os dados salvos. Recarregue a página.'};
+self.botResponde=bot({P,PM,LV,TX,DAYS,INV,RX,RX2,LAUDOS,W,ser,sev,f,ref,dm,dh,all,LQ,FB,ans:()=>ans,recs:()=>recs,vai:(t,d)=>{if(d){cur=d;day()}history.pushState(null,'','#'+t);go(t);scrollTo(0,0)}});
 FB.off.push(db.collection('records').onSnapshot(s=>{recs=s.docs.map(x=>({...x.data(),id:x.id}));ref2()},er),
 db.collection('answers').onSnapshot(s=>{const n={};s.docs.forEach(x=>n[x.id]=x.data());ans=n;qs()},er),
 db.collection('questions').onSnapshot(s=>{custom=s.docs.map(x=>({...x.data(),id:x.id}));qs()},er));
