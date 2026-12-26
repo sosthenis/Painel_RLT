@@ -6,7 +6,7 @@ const $=i=>document.getElementById(i);
 // Layout compacto: mapa e recado urgente lado a lado no Resumo; nas outras abas o recado vira uma linha
 const topo=document.querySelector('#tela .top'),R1=document.createElement('div'),mapa=document.createElement('div');R1.className='r1';mapa.className='map';mapa.append($('heat').parentNode,topo.querySelector('.key'));R1.append(mapa);$('resumo').prepend(R1);
 const u0=document.querySelector('#tela .urg');let urg=null;if(u0){urg=document.createElement('details');urg.className='urg';const h=document.createElement('summary');h.append(...u0.querySelector('b').childNodes);urg.append(h,u0.querySelector('ul'));u0.replaceWith(urg)}
-const main=document.querySelector('#tela main');document.body.classList.add('pronto');
+topo.querySelector('h1').textContent=document.title;const main=document.querySelector('#tela main');document.body.classList.add('pronto');
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PM=Object.fromEntries(P.map(p=>[p[0],p]));let recs=[],ans={},custom=[],db=null,as=null,cur=D.DAYS[D.DAYS.length-1].d,busy=false;
 const f=(k,v)=>v.toLocaleString('pt-BR',{minimumFractionDigits:PM[k][5],maximumFractionDigits:Math.max(PM[k][5],2)});
