@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Painel clínico</title><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1d20);--ink:light-dark(#14262b,#e9f1f1);--mut:light-dark(#4d6167,#a7babd);--line:light-dark(#d5dddd,#2c4247);--soft:light-dark(#f2f5f3,#17292d);--deep:light-dark(#0e3b44,#092a31);--act:light-dark(#0b6270,#6fcbd8);--s0:#3f8f82;--s1:#f2cf5b;--s2:#ee8b3a;--s3:#c9252d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Red Hat Text',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Red Hat Display',system-ui,sans-serif;line-height:1.1;margin:0}h1{font-size:clamp(30px,4.6vw,46px);font-weight:800}h2{font-size:clamp(24px,3vw,32px);margin-bottom:8px}h3{font-size:19px;line-height:1.25}
+p{margin:0 0 10px;max-width:72ch}ul{margin:4px 0 0;padding-left:20px}li{margin:3px 0}a{color:var(--act)}
+.band{padding:clamp(22px,3vw,44px) max(5vw,16px)}.in{max-width:1240px;margin:auto}.mut{color:var(--mut)}.sm{font-size:14px}
+.scroll{overflow-x:auto}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid #e59b2f;outline-offset:2px}
+input,select,textarea{background:var(--bg);border:1px solid var(--mut);border-radius:6px;padding:9px 10px;width:100%;min-height:44px}
+.btn{background:var(--act);color:light-dark(#fff,#08252b);border:0;border-radius:6px;padding:10px 18px;font-weight:700}.ghost{background:none;border:1px solid var(--mut);border-radius:6px;padding:8px 14px}
+.tag{display:inline-block;border-radius:4px;padding:1px 8px;font-size:14px;font-weight:700}.v0{background:var(--s0);color:#fff}.v1{background:var(--s1);color:#2b2300}.v2{background:var(--s2);color:#2b1300}.v3{background:var(--s3);color:#fff}.vn{background:var(--soft)}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td:empty{display:none}}
+
+#entrar{max-width:420px;margin:12vh auto;padding:0 16px}#entrar label{display:block;margin:14px 0 4px;font-weight:700}#entrar .btn{width:100%;margin-top:18px}
+#barra{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:8px max(16px,2vw);border-bottom:1px solid var(--line)}#barra span{flex:1 1 200px}
+#adm{padding:20px max(5vw,16px);background:var(--soft);border-bottom:1px solid var(--line)}#adm .cx{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:8px 0 18px}#adm .cx>div{flex:1 1 200px}[hidden]{display:none!important}.lin{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.lin span{flex:1 1 220px}
+</style></head><body>
+<form id="entrar" hidden><h1>Painel clínico</h1><p class="mut" style="margin-top:12px">Acesso restrito às pessoas autorizadas.</p><label for="em">E-mail</label><input id="em" type="email" autocomplete="username" required><label for="pw">Senha</label><input id="pw" type="password" autocomplete="current-password" required><button class="btn">Entrar</button><p style="margin-top:14px"><button type="button" class="ghost" id="esq">Criar ou trocar a senha por e-mail</button></p></form>
+<p id="aviso" role="status" style="max-width:640px;margin:20px auto;padding:0 16px">Carregando…</p>
+<div id="barra" hidden><span id="quem" class="mut sm"></span><button class="ghost" id="badm" hidden>Administrar</button><button class="ghost" id="sair">Sair</button></div>
+<div id="adm" hidden><h2>Dar acesso</h2><p>A pessoa recebe um e-mail para criar a própria senha.</p><form id="conv" class="cx"><div><label for="ce">E-mail</label><input id="ce" type="email" required></div><div><label for="cp2">Permissão</label><select id="cp2"><option value="leitor">Só ver</option><option value="editor">Ver, anexar e responder</option></select></div><button class="btn">Dar acesso</button></form><div id="lista"></div><h2 style="margin-top:24px">Atualizar conteúdo</h2><div class="cx"><div><label for="pac">Importar pacote de atualização (.json)</label><input id="pac" type="file" accept="application/json"></div></div><p id="am" role="status"></p></div>
+<div id="tela"></div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="logica.js"></script><script src="painel.js"></script><script src="banco.js"></script></body></html>

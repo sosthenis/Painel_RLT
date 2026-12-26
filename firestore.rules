@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function dono() {
+      return request.auth != null && request.auth.uid == 'oabuhls4kKez5QXqdV9eevWRdjw1';
+    }
+    function membro() {
+      return dono() || (request.auth != null && exists(/databases/$(database)/documents/acesso/$(request.auth.uid)));
+    }
+    function editor() {
+      return dono() || (membro() && get(/databases/$(database)/documents/acesso/$(request.auth.uid)).data.papel == 'editor');
+    }
+    match /acesso/{uid} {
+      allow get: if dono() || (request.auth != null && request.auth.uid == uid);
+      allow list, write: if dono();
+    }
+    match /conteudo/{doc} {
+      allow read: if membro();
+      allow write: if dono();
+    }
+    match /arquivos/{doc=**} {
+      allow read: if membro();
+      allow write: if editor();
+    }
+    match /records/{doc} { allow read: if membro(); allow write: if editor(); }
+    match /answers/{doc} { allow read: if membro(); allow write: if editor(); }
+    match /questions/{doc} { allow read: if membro(); allow write: if editor(); }
+  }
+}
