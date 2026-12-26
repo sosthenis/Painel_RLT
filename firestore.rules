@@ -18,6 +18,13 @@ service cloud.firestore {
       allow read: if membro();
       allow write: if dono();
     }
+    // Contagem de perguntas à IA: cada um só soma 1 na própria conta, até 40 por dia
+    match /uso/{id} {
+      function meu() { return membro() && id.split('_')[0] == request.auth.uid; }
+      allow get: if meu();
+      allow create: if meu() && request.resource.data.n == 1;
+      allow update: if meu() && request.resource.data.n == resource.data.n + 1 && request.resource.data.n <= 40;
+    }
     match /arquivos/{doc=**} {
       allow read: if membro();
       allow write: if editor();

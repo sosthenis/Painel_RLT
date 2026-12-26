@@ -18,7 +18,7 @@ async function abrir(u){const dono=u.uid===DONO;let papel=dono?'dono':null;av('C
 try{if(!dono){const a=await db.doc('acesso/'+u.uid).get();if(a.exists)papel=a.data().papel}
 if(!papel)return av('Esta conta ainda não tem acesso. Peça a liberação ao responsável pelo painel.');
 const c=await db.doc('conteudo/painel').get();if(!c.exists){if(dono)I('adm').hidden=false;if(dono)lista();return av(dono?'O banco está vazio. Importe um pacote em Administrar.':'O painel ainda não tem dados.')}
-const d=JSON.parse(c.data().dados);I('tela').innerHTML=c.data().html;const FB={db,as,pode:papel!=='leitor',dono,off:OFF};iniciar(d,FB);av('');
+const d=JSON.parse(c.data().dados);I('tela').innerHTML=c.data().html;const FB={db,as,pode:papel!=='leitor',dono,token:()=>u.getIdToken(),off:OFF};iniciar(d,FB);av('');
 // Atalho para o portal do hospital: só o endereço fica no banco, nunca a senha
 db.doc('conteudo/portal').get().then(p=>{const x=p.exists&&p.data();if(!x||!/^https:\/\//.test(x.url))return;const a=I('portal');a.href=x.url;a.textContent=x.nome+' ↗';a.title='Abre o portal do hospital em outra aba';a.hidden=false}).catch(()=>{});
 const h=document.createElement('div');h.className='band';h.innerHTML='<div class="in"><h2>Arquivos originais</h2><p class="mut">Como recebidos do hospital. Trazem o nome completo do paciente.</p><div id="orig"></div></div>';I('laud').append(h);
@@ -37,4 +37,6 @@ I('conv').onsubmit=async e=>{e.preventDefault();const m=I('ce').value.trim().toL
 async function salvar(p){await db.doc('conteudo/painel').set({html:p.html,dados:JSON.stringify(p.dados),em:new Date().toISOString()});for(const k in p.respostas||{}){const d=db.doc('answers/'+k);if(!(await d.get()).exists)await d.set(p.respostas[k])}}
 const limparTela=()=>{OFF.splice(0).forEach(f=>f());abrir(auth.currentUser)};
 I('pac').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const p=JSON.parse(await f.text());if(!p.html||!p.dados)throw Error('formato inesperado');await salvar(p);am('Pacote importado.');limparTela()}catch(x){am('Não foi possível importar: '+x.message)}};
+// Endereço do servidor de IA (só o dono altera)
+I('fia').onsubmit=async e=>{e.preventDefault();const u=I('uia').value.trim().replace(/\/$/,'');if(u&&!/^https:\/\/[\w-]+\.[\w-]+\.workers\.dev$/.test(u))return am('O endereço deve ser como https://nome.conta.workers.dev');try{if(u)await db.doc('conteudo/ia').set({url:u});else await db.doc('conteudo/ia').delete();am(u?'IA ligada para todos com acesso.':'IA desligada.');limparTela()}catch(x){am('Não foi possível salvar: '+x.message)}};
 }
