@@ -14,7 +14,7 @@ const as={upload:async f=>{const id='a'+Date.now()+Math.random().toString(36).sl
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-f]');if(!b)return;const t=b.textContent;b.disabled=true;b.textContent='Baixando…';try{const f=await ler(b.dataset.f),a=document.createElement('a');a.href=URL.createObjectURL(f.blob);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);b.textContent=t}catch(x){b.textContent='Não foi possível baixar'}b.disabled=false});
 async function fotos(){for(const i of document.querySelectorAll('#tela img[data-img]')){const id='img-'+i.dataset.img;try{i.src=URL.createObjectURL((await ler(id)).blob);i.removeAttribute('data-img')}catch{i.alt='Imagem indisponível'}}}
 // Conteúdo
-async function abrir(u){const dono=u.uid===DONO;let papel=dono?'dono':null;av('Carregando os dados…');I('entrar').hidden=true;I('barra').hidden=false;I('quem').textContent=u.email;I('badm').hidden=!dono;
+async function abrir(u){const dono=u.uid===DONO;let papel=dono?'dono':null;av('Carregando os dados…');I('entrar').hidden=true;I('barra').hidden=false;I('quem').textContent=u.email;try{localStorage.setItem('painel-email',u.email)}catch{}I('badm').hidden=!dono;
 try{if(!dono){const a=await db.doc('acesso/'+u.uid).get();if(a.exists)papel=a.data().papel}
 if(!papel)return av('Esta conta ainda não tem acesso. Peça a liberação ao responsável pelo painel.');
 const c=await db.doc('conteudo/painel').get();if(!c.exists){if(dono)I('adm').hidden=false;if(dono)lista();return av(dono?'O banco está vazio. Importe um pacote em Administrar.':'O painel ainda não tem dados.')}
@@ -26,7 +26,7 @@ const o=await db.collection('arquivos').where('kind','==','original').get();o.do
 let ok=0;const f=()=>{if(!ok&&I('laud').classList.contains('on')){ok=1;fotos()}};new MutationObserver(f).observe(I('laud'),{attributes:true});f();if(dono)lista()}
 catch(e){av(e.code==='permission-denied'?'O banco recusou o acesso. As regras de segurança ainda não foram publicadas ou esta conta não está liberada.':'Não foi possível carregar: '+e.message)}}
 const OFF=[];const limpar=()=>{OFF.splice(0).forEach(f=>f());I('tela').innerHTML='';I('adm').hidden=true;I('barra').hidden=true;I('portal').hidden=true;document.body.classList.remove('pronto')};
-auth.onAuthStateChanged(u=>{limpar();if(u)abrir(u);else{av('');I('entrar').hidden=false}});
+auth.onAuthStateChanged(u=>{limpar();if(u)abrir(u);else{av('');I('entrar').hidden=false;let m='';try{m=localStorage.getItem('painel-email')||''}catch{}if(m&&!I('em').value)I('em').value=m;I(I('em').value?'pw':'em').focus()}});
 I('entrar').onsubmit=async e=>{e.preventDefault();av('Entrando…');try{await auth.signInWithEmailAndPassword(I('em').value.trim(),I('pw').value);I('pw').value=''}catch(x){av(x.code==='auth/too-many-requests'?'Muitas tentativas. Aguarde alguns minutos.':x.code==='auth/network-request-failed'?'Sem conexão com a internet.':'E-mail ou senha incorretos.')}};
 I('esq').onclick=async()=>{const m=I('em').value.trim();if(!m)return av('Digite seu e-mail primeiro.');try{await auth.sendPasswordResetEmail(m)}catch{}av('Se este e-mail tiver conta, chegará uma mensagem para criar a senha. Veja também o spam.')};
 I('sair').onclick=()=>auth.signOut().then(()=>location.reload());I('badm').onclick=()=>I('adm').hidden=!I('adm').hidden;
