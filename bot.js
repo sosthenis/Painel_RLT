@@ -58,5 +58,5 @@ const manda=t=>{t=t.trim();if(!t)return;fala(t,1);let r;try{r=responde(t)}catch(
 bt.onclick=()=>abre(w.hidden);$('bx').onclick=()=>abre(false);w.addEventListener('keydown',e=>{if(e.key==='Escape')abre(false)});$('bf').onsubmit=e=>{e.preventDefault();manda($('bi').value);$('bi').value=''};w.querySelector('.sg').onclick=e=>{if(e.target.tagName==='BUTTON')manda(e.target.textContent)};
 M.onclick=e=>{const b=e.target.closest('[data-ir]');if(b){if(matchMedia('(max-width:760px)').matches)abre(false);X.vai(b.dataset.ir,b.dataset.dia)}};
 FB.off.push(()=>document.body.classList.remove('conv'));
-FB.db.doc('conteudo/bot').get().then(p=>{const u=p.exists&&p.data().img;if(/^data:image\/(png|webp|jpeg);base64,/.test(u||''))document.querySelectorAll('#tela .av').forEach(e=>{const i=new Image;i.src=u;i.alt='';e.append(i)})}).catch(()=>{});
+document.querySelectorAll('#tela .av').forEach(e=>{const i=new Image;i.src='avatar.webp';i.alt='';e.append(i)});
 return responde}
