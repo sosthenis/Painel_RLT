@@ -19,11 +19,13 @@ try{if(!dono){const a=await db.doc('acesso/'+u.uid).get();if(a.exists)papel=a.da
 if(!papel)return av('Esta conta ainda não tem acesso. Peça a liberação ao responsável pelo painel.');
 const c=await db.doc('conteudo/painel').get();if(!c.exists){if(dono)I('adm').hidden=false;if(dono)lista();return av(dono?'O banco está vazio. Importe um pacote em Administrar.':'O painel ainda não tem dados.')}
 const d=JSON.parse(c.data().dados);I('tela').innerHTML=c.data().html;const FB={db,as,pode:papel!=='leitor',off:OFF};iniciar(d,FB);av('');
+// Atalho para o portal do hospital: só o endereço fica no banco, nunca a senha
+db.doc('conteudo/portal').get().then(p=>{const x=p.exists&&p.data();if(!x||!/^https:\/\//.test(x.url))return;const a=I('portal');a.href=x.url;a.textContent=x.nome+' ↗';a.title='Abre o portal do hospital em outra aba';a.hidden=false}).catch(()=>{});
 const h=document.createElement('div');h.className='band';h.innerHTML='<div class="in"><h2>Arquivos originais</h2><p class="mut">Como recebidos do hospital. Trazem o nome completo do paciente.</p><div id="orig"></div></div>';I('laud').append(h);
 const o=await db.collection('arquivos').where('kind','==','original').get();o.docs.forEach(x=>{const l=document.createElement('div'),s=document.createElement('span'),b=document.createElement('button');l.className='lin';s.textContent=x.data().name+' ('+(x.data().size/1048576).toLocaleString('pt-BR',{maximumFractionDigits:2})+' MB)';b.className='ghost';b.dataset.f=x.id;b.textContent='Baixar';l.append(s,b);I('orig').append(l)});
 let ok=0;const f=()=>{if(!ok&&I('laud').classList.contains('on')){ok=1;fotos()}};new MutationObserver(f).observe(I('laud'),{attributes:true});f();if(dono)lista()}
 catch(e){av(e.code==='permission-denied'?'O banco recusou o acesso. As regras de segurança ainda não foram publicadas ou esta conta não está liberada.':'Não foi possível carregar: '+e.message)}}
-const OFF=[];const limpar=()=>{OFF.splice(0).forEach(f=>f());I('tela').innerHTML='';I('adm').hidden=true;I('barra').hidden=true;document.body.classList.remove('pronto')};
+const OFF=[];const limpar=()=>{OFF.splice(0).forEach(f=>f());I('tela').innerHTML='';I('adm').hidden=true;I('barra').hidden=true;I('portal').hidden=true;document.body.classList.remove('pronto')};
 auth.onAuthStateChanged(u=>{limpar();if(u)abrir(u);else{av('');I('entrar').hidden=false}});
 I('entrar').onsubmit=async e=>{e.preventDefault();av('Entrando…');try{await auth.signInWithEmailAndPassword(I('em').value.trim(),I('pw').value);I('pw').value=''}catch(x){av(x.code==='auth/too-many-requests'?'Muitas tentativas. Aguarde alguns minutos.':x.code==='auth/network-request-failed'?'Sem conexão com a internet.':'E-mail ou senha incorretos.')}};
 I('esq').onclick=async()=>{const m=I('em').value.trim();if(!m)return av('Digite seu e-mail primeiro.');try{await auth.sendPasswordResetEmail(m)}catch{}av('Se este e-mail tiver conta, chegará uma mensagem para criar a senha. Veja também o spam.')};
