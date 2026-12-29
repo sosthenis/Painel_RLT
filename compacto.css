@@ -100,3 +100,7 @@ body:not(.pronto) #barra{color:var(--ink)}body:not(.pronto) #barra span{color:va
 #tela #ia{text-decoration:none}#tela #bot.mini{right:200px;width:46px;height:46px;min-height:46px;padding:0;justify-content:center;background:var(--bg);color:var(--act);bottom:21px}
 @media(max-width:760px){#tela #bot,#tela #ia{right:auto;left:12px;bottom:12px}#tela #bot.mini{right:auto;left:194px;bottom:17px}#tela #conversa{inset:auto 0 0 0;width:auto;height:88dvh;border-radius:16px 16px 0 0}}
 #tela .ex{border-top:1px solid var(--line);padding:6px 0;margin:5px 0;font-size:13.5px}#tela .ex b:first-child{color:var(--act)}#tela .conv-ia{flex:none;display:block;text-align:center;padding:8px 10px;border-top:1px solid var(--line);font-weight:700;font-size:13px}
+
+/* v15: grupos de alerta, recado calculado e aviso de atraso */
+#tela .al .gr{grid-column:1/-1;margin:8px 0 0}#tela .al p.gr{margin:0}#tela .top .atr{background:var(--s1);color:#2b2300;border-radius:4px;padding:0 6px}
+#tela .urg .ant{border-top:1px solid #ffffff66;margin-top:6px}#tela .urg .ant summary{font-size:13px;font-weight:500}#tela h2 small{font:500 12.5px 'Red Hat Text',system-ui,sans-serif}

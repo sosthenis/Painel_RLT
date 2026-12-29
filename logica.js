@@ -17,10 +17,17 @@ const SEV={bnp:v=>v<=900?0:v<=1800?1:v<=5000?2:3,pcr:v=>v<=5?0:v<=100?1:v<=300?2
 const RD={bnp:'Natriurético Tipo B',ureia:'Ureia',trop:'Troponina T',na:'Sódio',k:'Potássio',creat:'Creatinina\\s+Material',mg:'Magnésio',pcr:'Proteína C Reativa'},RH={rbc:'Hemácias',hb:'Hemoglobina',ht:'Hematócrito',vcm:'V\\.C\\.M',hcm:'H\\.C\\.M',chcm:'C\\.H\\.C\\.M',rdw:'R\\.D\\.W',plaq:'Plaquetas',vpm:'V\\.P\\.M',leuc:'Leucócitos totais',bast:'Bastonetes',seg:'Segmentados',eos:'Eosinófilos',linf:'Linfócitos',mono:'Monócitos'},RG={ph:'p\\s*H',pco2:'PCO2',po2:'PO2',ght:'Hct',gna:'Na\\+',gk:'K\\+',ica:'Ca²\\+',cl:'Cl-',glic:'Glicose',lac:'Lactato',thb:'tHb',so2:'SO2',hco3:'CHCO3',pf:'Índice PF'};
 const N='([\\d]+(?:[.,]\\d+)*)';
 const toN=s=>{s=String(s).trim();if(/^\d{1,3}(\.\d{3})+$/.test(s))return+s.replace(/\./g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return s===''||isNaN(s)?NaN:+s};
-function parseLab(t){t=t.replace(/\s+/g,' ');const v={},g=(k,re,s)=>{const m=re.exec(s);if(m&&!isNaN(toN(m[1])))v[k]=toN(m[1])};
+// Rodapé e cabeçalho que caem no meio de um exame quando o laudo muda de página
+const QUEBRA=/LABORATÓRIO PARTICIPANTE DO PROGRAMA.{0,800}?Atend\.:\s*[\d.]+/g;
+// "Resultado anterior" do laudo: serve para avisar quando falta um exame no painel
+const ANT='((?:\\d\\d\\/\\d\\d\\/\\d\\d:\\s*[\\d.,]+\\s*)+)';
+function anteriores(t){const o={},g=(k,re)=>{const m=re.exec(t);if(m)o[k]=[...m[1].matchAll(/(\d\d)\/(\d\d)\/(\d\d):\s*([\d.,]+)/g)].map(x=>[`20${x[3]}-${x[2]}-${x[1]}`,toN(x[4])])};
+ for(const k in RD)if(k!=='creat')g(k,new RegExp(RD[k]+'(?:(?!Aprovado por).){0,900}?Resultado anterior:\\s*'+ANT));g('creat',new RegExp('anteriores - Creatinina:\\s*'+ANT));g('tfg',new RegExp('anteriores - TFG:\\s*'+ANT));return o}
+function parseLab(t){t=t.replace(/\s+/g,' ');const a=/Atend\.:\s*([\d.]+)/.exec(t);t=t.replace(QUEBRA,' ');const v={},g=(k,re,s)=>{const m=re.exec(s);if(m&&!isNaN(toN(m[1])))v[k]=toN(m[1])};
  for(const k in RD)g(k,new RegExp(RD[k]+'.{0,900}?Resultado:\\s*'+N),t);g('tfg',new RegExp('Filtração Glomerular:\\s*'+N),t);g('inr',new RegExp('INR:\\s*'+N),t);g('tp',new RegExp('(?:^|\\s)TP:\\s*'+N),t);
  let i=t.indexOf('HEMOGRAMA');if(i>=0){const s=t.slice(i,i+6000);for(const k in RH)g(k,new RegExp('(?:^|\\s)'+RH[k]+':\\s*'+N),s)}
  i=t.indexOf('Gasometria Arterial');if(i>=0){const s=t.slice(i,i+2500);for(const k in RG)g(k,new RegExp('(?:^|\\s)'+RG[k]+':\\s*'+N),s);const q=/(?:^|\s)p\s*H\s*:\s*(\d\s*[,.]\s*\d(?:\s*\d)?)/.exec(s);if(q)v.ph=toN(q[1].replace(/\s/g,''));if(v.gna&&v.cl&&v.hco3)v.ag=+(v.gna-v.cl-v.hco3).toFixed(1)}
- const m=/Data de liberação:\s*(\d\d)\/(\d\d)\/(\d{4})\s*Horário de liberação:\s*(\d\d:\d\d)/.exec(t),a=/Atend\.:\s*([\d.]+)/.exec(t);
- return{v,t:m?`${m[3]}-${m[2]}-${m[1]}T${m[4]}`:'',at:a?a[1]:''}}
+ const m=/Data de liberação:\s*(\d\d)\/(\d\d)\/(\d{4})\s*Horário de liberação:\s*(\d\d:\d\d)/.exec(t);
+ const falta=Object.keys(RD).filter(k=>v[k]===undefined&&new RegExp('(?:^|\\s)'+RD[k].replace('\\s+Material','')+'\\s').test(t));
+ return{v,falta,ant:anteriores(t),t:m?`${m[3]}-${m[2]}-${m[1]}T${m[4]}`:'',at:a?a[1]:''}}
 if(typeof module!=='undefined')module.exports={parseLab};
