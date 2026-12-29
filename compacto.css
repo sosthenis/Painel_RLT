@@ -105,3 +105,10 @@ body:not(.pronto) #barra{color:var(--ink)}body:not(.pronto) #barra span{color:va
 #tela .al .gr{grid-column:1/-1;margin:8px 0 0}#tela .al p.gr{margin:0}#tela .top .atr{background:var(--s1);color:#2b2300;border-radius:4px;padding:0 6px}
 #tela .urg .ant{border-top:1px solid #ffffff66;margin-top:6px}#tela .urg .ant summary{font-size:13px;font-weight:500}#tela h2 small{font:500 12.5px 'Red Hat Text',system-ui,sans-serif}
 #tela .urg li b{font-size:inherit}
+/* v17: inserir laudo */
+#nlf{margin:8px 0;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}#nlf label{display:block;font-weight:700;margin:8px 0 3px}#tela #nlb,#tela #nls{min-height:44px;padding:9px 20px;font-size:15px}
+#nlf .nla{display:block;border:2px dashed var(--act);border-radius:10px;padding:14px;margin:0;cursor:pointer;background:var(--bg)}#nlf .nla b{display:block;color:var(--act);font-size:16px}#nlf .nla span{display:block;font-weight:400;overflow-wrap:anywhere}#nlf .nla{position:relative;text-align:center}#nlf .nla:focus-within{outline:3px solid #e59b2f;outline-offset:2px}#tela #nlq{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#nlf .nlg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:0 14px}#nlf textarea{width:100%;font-size:14px}#nlm:empty,#nlr:empty,#nlo:empty,#msg2:empty{display:none}#tela :is(#nlm,#nlr,#msg2,#nlo){font-weight:700;margin:10px 0}#nlf .nlp{margin:10px 0 0}#nlf [hidden],#nlf[hidden]{display:none}
+#nll h2{margin-top:10px}#nll img{display:block;max-width:min(100%,760px);border-radius:8px;margin:6px 0}#nll pre{white-space:pre-wrap;overflow-wrap:anywhere}#tela .ld{border-bottom:1px solid var(--line)}
+@media(max-width:760px){#tela #nlb{width:100%}}
+.noanexo #tela #bot,.noanexo #tela #ia{display:none}
