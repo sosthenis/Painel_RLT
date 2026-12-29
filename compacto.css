@@ -104,3 +104,4 @@ body:not(.pronto) #barra{color:var(--ink)}body:not(.pronto) #barra span{color:va
 /* v15: grupos de alerta, recado calculado e aviso de atraso */
 #tela .al .gr{grid-column:1/-1;margin:8px 0 0}#tela .al p.gr{margin:0}#tela .top .atr{background:var(--s1);color:#2b2300;border-radius:4px;padding:0 6px}
 #tela .urg .ant{border-top:1px solid #ffffff66;margin-top:6px}#tela .urg .ant summary{font-size:13px;font-weight:500}#tela h2 small{font:500 12.5px 'Red Hat Text',system-ui,sans-serif}
+#tela .urg li b{font-size:inherit}
