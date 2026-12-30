@@ -97,8 +97,8 @@ body:not(.pronto) #barra{color:var(--ink)}body:not(.pronto) #barra span{color:va
 #tela .sg{display:flex;gap:6px;overflow-x:auto;padding:7px 10px;border-top:1px solid var(--line);scrollbar-width:none}#tela .sg button{flex:none;border:1px solid var(--act);color:var(--act);background:none;border-radius:999px;font-size:13px}
 #tela #bf{display:flex;gap:7px;padding:0 10px 10px}#tela #bf .btn{flex:none}
 #tela main{padding-bottom:70px}
-#tela #ia{text-decoration:none}#tela #bot.mini{right:200px;width:46px;height:46px;min-height:46px;padding:0;justify-content:center;background:var(--bg);color:var(--act);bottom:21px}
-@media(max-width:760px){#tela #bot,#tela #ia{right:auto;left:12px;bottom:12px}#tela #bot.mini{right:auto;left:194px;bottom:17px}#tela #conversa{inset:auto 0 0 0;width:auto;height:88dvh;border-radius:16px 16px 0 0}}
+#tela #ia{text-decoration:none}
+@media(max-width:760px){#tela #bot,#tela #ia{right:auto;left:12px;bottom:12px}#tela #conversa{inset:auto 0 0 0;width:auto;height:88dvh;border-radius:16px 16px 0 0}}
 #tela .ex{border-top:1px solid var(--line);padding:6px 0;margin:5px 0;font-size:13.5px}#tela .ex b:first-child{color:var(--act)}#tela .conv-ia{flex:none;display:block;text-align:center;padding:8px 10px;border-top:1px solid var(--line);font-weight:700;font-size:13px}
 
 /* v15: grupos de alerta, recado calculado e aviso de atraso */
@@ -130,7 +130,7 @@ body:not(.pronto) #barra{color:var(--ink)}body:not(.pronto) #barra span{color:va
 /* v22: atalho para o Vera Health no fim do menu */
 #tela .vera{display:block;margin:4px 6px 10px;padding:7px 8px;border:1px solid var(--act);border-radius:8px;color:var(--act);text-decoration:none;line-height:1.25;font-size:13px}#tela .vera small{display:block;color:var(--mut);font-size:11px;margin-top:2px}#tela .vera:hover{background:var(--soft)}#tela .vera:focus-visible{outline:3px solid #e59b2f;outline-offset:2px}
 @media(max-width:760px){#tela .vera{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 8px;min-height:40px;margin:0 8px 8px;padding:4px 10px}#tela .vera small{margin:0}}
-/* v23: o botão da Vera é mais largo; a lupa vai para o lado dele */
-#tela #bot.mini{right:236px}
-@media(max-width:760px){#tela #bot.mini{right:auto;left:230px}}
-@media(max-width:345px){#tela #ia{font-size:13px;padding-right:12px;gap:6px}#tela #bot.mini{left:208px}}
+/* v24: botão da Vera sozinho, sem a lupa */
+#tela #ia{gap:10px;min-height:48px;padding:5px 16px 5px 5px;font-size:15px;line-height:1;box-shadow:0 2px 4px #0002,0 8px 22px #0003;transition:transform .15s,box-shadow .15s}#tela #ia .av{width:38px;height:38px}#tela #ia svg{flex:none;opacity:.85}
+#tela #ia:hover{transform:translateY(-1px);box-shadow:0 3px 6px #0002,0 12px 28px #0004}#tela #ia:focus-visible{outline:3px solid #e59b2f;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){#tela #ia{transition:none}#tela #ia:hover{transform:none}}
