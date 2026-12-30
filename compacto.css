@@ -137,3 +137,5 @@ body:not(.pronto) #barra{color:var(--ink)}body:not(.pronto) #barra span{color:va
 /* v25: topo em duas linhas, sem encostar na borda */
 @media(min-width:761px){#tela .top .band{padding:5px 16px}#tela .top .in{padding-right:430px}#tela .top .in>p{flex:1 1 340px;max-width:430px}#tela #upd{flex:1 1 370px}#tela .top .atr{white-space:nowrap}}
 @media(min-width:761px) and (max-width:1440px){#barra #quem{display:none}#tela .top .in{padding-right:310px}}
+/* v27: sem a aba Perguntas, o menu do celular preenche as duas linhas */
+@media(max-width:760px){#tela .panel-nav .in[data-n="9"]{grid-template-columns:repeat(20,minmax(0,1fr))}#tela .panel-nav .in[data-n="9"] [role=tab]{grid-column:span 5}#tela .panel-nav .in[data-n="9"] [role=tab]:nth-child(-n+5){grid-column:span 4}#tela .panel-nav .in[data-n="8"]{grid-template-columns:repeat(4,minmax(0,1fr))}}
