@@ -40,10 +40,10 @@ async function salvar(p){await db.doc('conteudo/painel').set({html:p.html,dados:
 function aplicar(D,html,A,resp){const um=(a,f,n)=>{const i=a.findIndex(f);if(i<0)throw Error('não achei "'+n+'"');return i};
 for(const x of A.dias||[]){const i=D.DAYS.findIndex(d=>d.d===x.d);i<0?D.DAYS.push(x):D.DAYS[i]=x}D.DAYS.sort((a,b)=>a.d<b.d?-1:1);
 for(const k in A.fatos||{}){const d=D.DAYS[um(D.DAYS,x=>x.d===k,k)];A.fatos[k].forEach(t=>d.fato.includes(t)||d.fato.push(t))}
-if(A.rx2)D.RX2=A.rx2;
+if(A.rx2)D.RX2=A.rx2;if(A.ate)D.ATE=A.ate;
 for(const k in A.inv||{}){const n=A.inv[k].t||k;Object.assign(D.INV[um(D.INV,x=>x.t===k||x.t===n,k)],A.inv[k])}
 for(const x of A.invnovo||[])if(!D.INV.some(y=>y.t===x.t))D.INV.push(x);D.INV.sort((a,b)=>b.u-a.u);
-for(const k in A.qs||{})if(D.QS[k]&&!resp.includes('q'+k))D.QS[k][2]=A.qs[k];
+for(const k in A.qs||{})if(D.QS[k]&&!resp.includes('q'+k)){const v=A.qs[k];if(Array.isArray(v)){D.QS[k][1]=v[0];D.QS[k][2]=v[1]}else D.QS[k][2]=v}
 for(const x of A.qnovas||[])if(!D.QS.some(y=>y[2]===x[2]))D.QS.push(x);
 for(const x of A.fontes||[])if(!D.SRC.some(y=>y[1]===x[1]))D.SRC.push(x);
 const t=document.createElement('template');for(const[a,b]of A.html||[]){if(html.includes(b))continue;if(html.split(a).length!==2)throw Error('não achei "'+a.slice(0,40)+'"');html=html.replace(a,()=>b)}t.innerHTML=html;const G=t.content,ul=(u,z)=>u.replaceChildren(...z.map(x=>{const l=document.createElement('li');l.textContent=x;return l}));
