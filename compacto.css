@@ -130,3 +130,7 @@ body:not(.pronto) #barra{color:var(--ink)}body:not(.pronto) #barra span{color:va
 /* v22: atalho para o Vera Health no fim do menu */
 #tela .vera{display:block;margin:4px 6px 10px;padding:7px 8px;border:1px solid var(--act);border-radius:8px;color:var(--act);text-decoration:none;line-height:1.25;font-size:13px}#tela .vera small{display:block;color:var(--mut);font-size:11px;margin-top:2px}#tela .vera:hover{background:var(--soft)}#tela .vera:focus-visible{outline:3px solid #e59b2f;outline-offset:2px}
 @media(max-width:760px){#tela .vera{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 8px;min-height:40px;margin:0 8px 8px;padding:4px 10px}#tela .vera small{margin:0}}
+/* v23: o botão da Vera é mais largo; a lupa vai para o lado dele */
+#tela #bot.mini{right:236px}
+@media(max-width:760px){#tela #bot.mini{right:auto;left:230px}}
+@media(max-width:345px){#tela #ia{font-size:13px;padding-right:12px;gap:6px}#tela #bot.mini{left:208px}}
